@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun LazyColumnItemsScrollableComponent(
     modifier: Modifier = Modifier,
-    people: List<Person>
+    people: List<Person>,
 ) {
     /**
      * LazyColumn 은 현재 보이는 아이템만 compose하고 배치하는 수직 스크롤링 목록입니다.
@@ -31,18 +31,20 @@ fun LazyColumnItemsScrollableComponent(
             Row(modifier = Modifier.fillParentMaxWidth()) {
                 Card(
                     shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier
-                        .fillParentMaxWidth()
-                        .padding(16.dp)
+                    modifier =
+                        Modifier
+                            .fillParentMaxWidth()
+                            .padding(16.dp),
                 ) {
                     Text(
                         person.name,
-                        style = TextStyle(
-                            color = Color.Black,
-                            fontSize = 20.sp,
-                            textAlign = TextAlign.Center
-                        ),
-                        modifier = Modifier.padding(16.dp)
+                        style =
+                            TextStyle(
+                                color = Color.Black,
+                                fontSize = 20.sp,
+                                textAlign = TextAlign.Center,
+                            ),
+                        modifier = Modifier.padding(16.dp),
                     )
                 }
             }
@@ -54,37 +56,38 @@ fun LazyColumnItemsScrollableComponent(
 @Composable
 private fun LazyColumnItemsScrollableComponentPreview() {
     LazyColumnItemsScrollableComponent(
-        people = people()
+        people = people(),
     )
 }
 
 data class Person(
     val name: String,
     val age: Int,
-    val profilePictureUrl: String? = null
+    val profilePictureUrl: String? = null,
 )
 
 fun threePeople(): List<Person> = people().take(3)
 
-fun people() = listOf(
-    Person("Grace Hopper", 25),
-    Person("Ada Lovelace", 29),
-    Person("John Smith", 28),
-    Person("Elon Musk", 41),
-    Person("Will Smith", 31),
-    Person("Robert James", 42),
-    Person("Anthony Curry", 91),
-    Person("Kevin Jackson", 22),
-    Person("Robert Curry", 1),
-    Person("John Curry", 9),
-    Person("John Smith", 28),
-    Person("Elon Musk", 41),
-    Person("Will Smith", 31),
-    Person("Robert James", 42),
-    Person("Anthony Curry", 91),
-    Person("Kevin Jackson", 22),
-    Person("Robert Curry", 1),
-    Person("John Curry", 9),
-    Person("Ada Jackson", 2),
-    Person("Joe Defoe", 35)
-)
+fun people() =
+    listOf(
+        Person("Grace Hopper", 25),
+        Person("Ada Lovelace", 29),
+        Person("John Smith", 28),
+        Person("Elon Musk", 41),
+        Person("Will Smith", 31),
+        Person("Robert James", 42),
+        Person("Anthony Curry", 91),
+        Person("Kevin Jackson", 22),
+        Person("Robert Curry", 1),
+        Person("John Curry", 9),
+        Person("John Smith", 28),
+        Person("Elon Musk", 41),
+        Person("Will Smith", 31),
+        Person("Robert James", 42),
+        Person("Anthony Curry", 91),
+        Person("Kevin Jackson", 22),
+        Person("Robert Curry", 1),
+        Person("John Curry", 9),
+        Person("Ada Jackson", 2),
+        Person("Joe Defoe", 35),
+    )

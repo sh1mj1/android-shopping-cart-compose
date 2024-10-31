@@ -21,27 +21,32 @@ import androidx.compose.ui.unit.sp
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 @Composable
-fun LazyVerticalGridComponent(modifier: Modifier = Modifier, people: List<Person>) {
+fun LazyVerticalGridComponent(
+    modifier: Modifier = Modifier,
+    people: List<Person>,
+) {
     LazyVerticalGrid(
         modifier = Modifier.fillMaxHeight(),
-        columns = GridCells.Fixed(2)
+        columns = GridCells.Fixed(2),
     ) {
         itemsIndexed(items = people) { _, person ->
             Row(modifier = Modifier.fillMaxWidth()) {
                 Card(
                     shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
                 ) {
                     Text(
                         person.name,
-                        style = TextStyle(
-                            color = Color.Black,
-                            fontSize = 20.sp,
-                            textAlign = TextAlign.Center
-                        ),
-                        modifier = Modifier.padding(16.dp)
+                        style =
+                            TextStyle(
+                                color = Color.Black,
+                                fontSize = 20.sp,
+                                textAlign = TextAlign.Center,
+                            ),
+                        modifier = Modifier.padding(16.dp),
                     )
                 }
             }
@@ -54,7 +59,7 @@ fun LazyVerticalGridComponent(modifier: Modifier = Modifier, people: List<Person
 private fun LazyVerticalGridComponentPreview() {
     ShoppingCartTheme {
         LazyVerticalGridComponent(
-            people = people()
+            people = people(),
         )
     }
 }

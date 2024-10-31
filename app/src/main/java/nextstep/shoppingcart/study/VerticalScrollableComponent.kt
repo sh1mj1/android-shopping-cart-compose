@@ -25,29 +25,32 @@ fun VerticalScrollableComponent(people: List<Person>) {
     val scrollState = rememberScrollState()
     Column(
         // LazyColumn과는 달리 모든 아이템을 즉시 구성
-        modifier = Modifier.scrollable(
-            state = scrollState,
-            orientation = Orientation.Vertical
-        )
+        modifier =
+            Modifier.scrollable(
+                state = scrollState,
+                orientation = Orientation.Vertical,
+            ),
     ) {
         for ((index, person) in people.withIndex()) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
             ) {
                 Card(
                     shape = RoundedCornerShape(4.dp),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
                         person.name,
-                        style = TextStyle(
-                            color = Color.Black,
-                            fontSize = 20.sp,
-                            textAlign = TextAlign.Center
-                        ),
-                        modifier = Modifier.padding(16.dp)
+                        style =
+                            TextStyle(
+                                color = Color.Black,
+                                fontSize = 20.sp,
+                                textAlign = TextAlign.Center,
+                            ),
+                        modifier = Modifier.padding(16.dp),
                     )
                 }
             }

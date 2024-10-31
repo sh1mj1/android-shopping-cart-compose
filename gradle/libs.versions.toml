@@ -16,7 +16,7 @@ activityCompose = "1.9.1"
 composeBom = "2024.06.00"
 
 coilCompose = "3.0.0-rc01"
-ktlint = "11.6.0"
+ktlint = "12.1.0"
 
 [libraries]
 android-test-runner = { module = "de.mannodermaus.junit5:android-test-runner", version.ref = "androidTestRunner" }

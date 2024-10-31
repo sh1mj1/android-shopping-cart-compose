@@ -90,7 +90,7 @@ class LazyColumnItemsScrollableComponentKtTest {
         composeTestRule.setContent {
             LazyColumnItemsScrollableComponent(
                 modifier = Modifier.testTag("LazyColumn"),
-                people = people
+                people = people,
             )
         }
 
