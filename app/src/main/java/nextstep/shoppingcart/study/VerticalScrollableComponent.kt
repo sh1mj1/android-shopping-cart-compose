@@ -58,7 +58,7 @@ fun VerticalScrollableComponent(people: List<Person>) {
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 private fun VerticalScrollableComponent() {
     VerticalScrollableComponent(people = people())
