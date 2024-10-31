@@ -49,3 +49,11 @@ LazyColumn {
 
 ```
 
+# Scaffold
+한국말로 직역하면 건물의 구조물이라는 뜻이다. Compose에서는 Material Design의 Scaffold를 의미한다.
+
+[ScaffoldExample.kt](ScaffoldExample.kt)
+
+위 코드에서 Scaffold 컴포넌트는 innerPadding을 제공한다. 이는 Scaffold의 내부 컨텐츠에 대한 padding을 제공한다.
+innerPadding은 Scaffold가 차지하는 영역을 계산하여 TopAppBar, BottomAppBar 같은 요소들로 인해 내부 콘텐츠가 겹치지 않도록 필요한 패딩을 제공합니다.
+이를 통해 내부 콘텐츠는 Scaffold의 고정 UI 요소들과의 시각적 구분이 명확해지며, 가독성 및 UI 정렬을 개선할 수 있습니다.
