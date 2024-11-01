@@ -21,7 +21,7 @@ fun ProductListTopBar(
         modifier = modifier,
         colors = topAppBarColors(),
         title = {
-            Text("상품 목록")
+            Text(text = "상품 목록")
         },
         actions = {
             IconButton(onClick = onShoppingCartClicked) {

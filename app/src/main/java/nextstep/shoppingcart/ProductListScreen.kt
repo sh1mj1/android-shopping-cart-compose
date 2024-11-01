@@ -17,7 +17,7 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 @Composable
 fun ProductListScreen(shoppingCartNavigation: () -> Unit) {
     Scaffold(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxSize(),
         topBar = {
             ProductListTopBar(
                 onShoppingCartClicked = shoppingCartNavigation,

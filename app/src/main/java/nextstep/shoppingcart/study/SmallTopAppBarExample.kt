@@ -15,14 +15,14 @@ fun SmallTopAppBarExample() {
     Scaffold(
         topBar = {
             TopAppBar(
+                title = {
+                    Text("Small Top App Bar")
+                },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
                         titleContentColor = MaterialTheme.colorScheme.primary,
                     ),
-                title = {
-                    Text("Small Top App Bar")
-                },
             )
         },
     ) { innerPadding ->

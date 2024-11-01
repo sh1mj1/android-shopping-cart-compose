@@ -1,13 +1,12 @@
 package nextstep.shoppingcart.study
 
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,12 +25,11 @@ fun VerticalScrollableComponent(people: List<Person>) {
     Column(
         // LazyColumn과는 달리 모든 아이템을 즉시 구성
         modifier =
-            Modifier.scrollable(
-                state = scrollState,
-                orientation = Orientation.Vertical,
-            ),
+            Modifier
+                .verticalScroll(scrollState)
+                .padding(16.dp),
     ) {
-        for ((index, person) in people.withIndex()) {
+        for (person in people) {
             Row(
                 modifier =
                     Modifier
@@ -60,6 +58,6 @@ fun VerticalScrollableComponent(people: List<Person>) {
 
 @Preview(showBackground = true)
 @Composable
-private fun VerticalScrollableComponent() {
+private fun VerticalScrollableComponentPreview() {
     VerticalScrollableComponent(people = people())
 }
