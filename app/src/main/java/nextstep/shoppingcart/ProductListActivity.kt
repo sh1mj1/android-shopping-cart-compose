@@ -11,6 +11,10 @@ import androidx.compose.ui.Modifier
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 class ProductListActivity : ComponentActivity() {
+    private val productRepository: ProductRepository by lazy {
+        ProductRepository.instance()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -20,6 +24,7 @@ class ProductListActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background,
                 ) {
                     ProductListScreen(
+                        products = productRepository.products(),
                         shoppingCartNavigation = {
                             Log.d("ProductListScreen", "ProductListScreen: shopping cart icon button clicked")
                         },

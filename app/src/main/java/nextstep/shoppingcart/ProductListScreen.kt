@@ -1,6 +1,5 @@
 package nextstep.shoppingcart
 
-import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,7 +14,11 @@ import androidx.compose.ui.unit.dp
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 @Composable
-fun ProductListScreen(shoppingCartNavigation: () -> Unit) {
+fun ProductListScreen(
+    products: List<Product>,
+    shoppingCartNavigation: () -> Unit,
+    onProductClicked: (Product) -> Unit,
+) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
@@ -31,16 +34,14 @@ fun ProductListScreen(shoppingCartNavigation: () -> Unit) {
                     .padding(innerPadding),
             columns = GridCells.Fixed(2),
         ) {
-            itemsIndexed(items = fakeProductItems(count = 100)) { _, product ->
+            itemsIndexed(items = products) { _, product ->
                 ProductItem(
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .padding(12.dp),
                     product = product,
-                    onProductClicked = {
-                        Log.d("ProductItem", "ProductItem: $product clicked")
-                    },
+                    onProductClicked = onProductClicked,
                 )
             }
         }
@@ -52,9 +53,9 @@ fun ProductListScreen(shoppingCartNavigation: () -> Unit) {
 private fun ProductListScreenPreview() {
     ShoppingCartTheme {
         ProductListScreen(
-            shoppingCartNavigation = {
-                Log.d("ProductListScreen", "ProductListScreen: shopping cart icon button clicked")
-            },
+            products = fakeProductItems(count = 10),
+            shoppingCartNavigation = {},
+            onProductClicked = {},
         )
     }
 }
