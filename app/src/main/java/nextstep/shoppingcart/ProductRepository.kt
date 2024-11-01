@@ -15,7 +15,7 @@ class ProductRepository {
             if (instance == null) {
                 instance = ProductRepository()
             }
-            return instance ?: throw IllegalStateException("instance is null")
+            return instance ?: error("instance is null")
         }
     }
 }
