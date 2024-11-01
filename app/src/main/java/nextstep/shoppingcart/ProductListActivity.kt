@@ -28,6 +28,9 @@ class ProductListActivity : ComponentActivity() {
                         shoppingCartNavigation = {
                             Log.d("ProductListScreen", "ProductListScreen: shopping cart icon button clicked")
                         },
+                        onProductClicked = { product ->
+                            ProductDetailActivity.start(from = this, productId = product.id)
+                        },
                     )
                 }
             }

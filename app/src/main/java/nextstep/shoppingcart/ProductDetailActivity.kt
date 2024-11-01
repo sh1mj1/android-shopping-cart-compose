@@ -29,10 +29,10 @@ class ProductDetailActivity : ComponentActivity() {
         private const val PRODUCT_ID = "productId"
 
         fun start(
-            activity: ComponentActivity,
+            from: ComponentActivity,
             productId: Int,
         ) {
-            activity.startActivity(intent(activity, productId))
+            from.startActivity(intent(from, productId))
         }
 
         private fun intent(
