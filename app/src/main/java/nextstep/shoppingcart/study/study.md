@@ -69,3 +69,9 @@ innerPadding은 Scaffold가 차지하는 영역을 계산하여 TopAppBar, Botto
 
 바텀도 가능
 behavior 를 통해 쉽게 xml 에서의 coordinator layout을 구현할 수 있다.
+
+
+# Spacer
+[ProductDetailScreen.kt](..%2FProductDetailScreen.kt)
+Spacer(modifier = Modifier.weight(1f)): Spacer에 weight(1f)을 주어 남은 공간을 모두 채우도록 설정합니다. 
+이렇게 하면 Button이 Column의 가장 하단에 고정됩니다.
