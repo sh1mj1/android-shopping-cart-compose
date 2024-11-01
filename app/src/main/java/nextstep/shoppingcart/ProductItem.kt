@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -28,9 +29,7 @@ fun ProductItem(
     Column(
         modifier =
             modifier
-                .clickable(
-                    enabled = true,
-                ) {
+                .clickable(enabled = true) {
                     onProductClicked(product)
                 },
     ) {
@@ -50,6 +49,7 @@ fun ProductItem(
         ProductItemPrice(
             modifier = Modifier.fillMaxWidth(),
             price = product.price,
+            priceFormat = KoreaPriceFormatter(),
         )
     }
 }
@@ -72,13 +72,14 @@ fun ProductItemImage(
 fun ProductItemTitle(
     modifier: Modifier = Modifier,
     itemTitle: String,
+    fontSize: TextUnit = 20.sp,
 ) {
     Text(
         modifier = modifier,
         text = itemTitle,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        fontSize = 20.sp,
+        fontSize = fontSize,
     )
 }
 
@@ -86,10 +87,13 @@ fun ProductItemTitle(
 fun ProductItemPrice(
     modifier: Modifier = Modifier,
     price: Int,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    priceFormat: PriceFormat,
 ) {
     Text(
         modifier = modifier,
-        text = price.toString(),
+        text = priceFormat.format(price),
+        fontSize = fontSize,
     )
 }
 
