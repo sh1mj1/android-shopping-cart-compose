@@ -1,5 +1,6 @@
 package nextstep.shoppingcart
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -10,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -21,8 +23,17 @@ import nextstep.signup.R
 fun ProductItem(
     modifier: Modifier = Modifier,
     product: Product,
+    onProductClicked: (Product) -> Unit,
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier =
+            modifier
+                .clickable(
+                    enabled = true,
+                ) {
+                    onProductClicked(product)
+                },
+    ) {
         ProductItemImage(
             modifier =
                 Modifier
@@ -65,6 +76,8 @@ fun ProductItemTitle(
     Text(
         modifier = modifier,
         text = itemTitle,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         fontSize = 20.sp,
     )
 }
@@ -87,6 +100,7 @@ private fun ProductItemPreview() {
         ProductItem(
             modifier = Modifier.fillMaxSize(),
             product = fakeProductItem(0),
+            onProductClicked = {},
         )
     }
 }
