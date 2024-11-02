@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.presentation
 
 import java.text.NumberFormat
 import java.util.Locale

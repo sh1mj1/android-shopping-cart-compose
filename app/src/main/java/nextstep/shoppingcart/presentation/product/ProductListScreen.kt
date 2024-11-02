@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.presentation.product
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import nextstep.shoppingcart.component.ProductListTopBar
+import nextstep.shoppingcart.model.Product
+import nextstep.shoppingcart.model.ProductItem
+import nextstep.shoppingcart.model.fakeProductItems
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 @Composable

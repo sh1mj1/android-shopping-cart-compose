@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.model
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import nextstep.shoppingcart.presentation.KoreaPriceFormatter
+import nextstep.shoppingcart.presentation.PriceFormat
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 import nextstep.signup.R
 

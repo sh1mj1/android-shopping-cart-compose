@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.model
 
 class ProductRepository {
     fun product(id: Int): Product =

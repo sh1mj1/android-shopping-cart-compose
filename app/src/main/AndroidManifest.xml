@@ -15,17 +15,17 @@
         android:theme="@style/Theme.ShoppingCart"
         tools:targetApi="31">
         <activity
-            android:name="nextstep.shoppingcart.CartActivity"
+            android:name="nextstep.shoppingcart.presentation.cart.CartActivity"
             android:exported="false"
             android:label="@string/title_activity_cart"
             android:theme="@style/Theme.ShoppingCart" />
         <activity
-            android:name="nextstep.shoppingcart.ProductDetailActivity"
+            android:name="nextstep.shoppingcart.presentation.product.ProductDetailActivity"
             android:exported="false"
             android:label="@string/title_activity_product_detail"
             android:theme="@style/Theme.ShoppingCart" />
         <activity
-            android:name="nextstep.shoppingcart.ProductListActivity"
+            android:name="nextstep.shoppingcart.presentation.product.ProductListActivity"
             android:exported="true"
             android:theme="@style/Theme.ShoppingCart">
             <intent-filter>

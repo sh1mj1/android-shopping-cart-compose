@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.presentation.product
 
 import android.util.Log
 import androidx.compose.foundation.background
@@ -31,6 +31,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import nextstep.shoppingcart.component.BackNavigationTopBar
+import nextstep.shoppingcart.model.Product
+import nextstep.shoppingcart.model.ProductItemImage
+import nextstep.shoppingcart.model.ProductItemTitle
+import nextstep.shoppingcart.model.fakeProductItem
+import nextstep.shoppingcart.presentation.KoreaPriceFormatter
+import nextstep.shoppingcart.presentation.PriceFormat
 import nextstep.shoppingcart.ui.theme.Blue50
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
