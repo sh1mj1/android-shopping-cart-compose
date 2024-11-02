@@ -30,16 +30,23 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import nextstep.shoppingcart.component.BackNavigationTopBar
 import nextstep.shoppingcart.ui.theme.Blue50
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductDetailScreen(product: Product) {
     val scrollState = rememberScrollState()
 
     Scaffold(
         topBar = {
-            ProductDetailTopBar()
+            BackNavigationTopBar(
+                label = "상품 상세",
+                onBackClick = {
+                    Log.d("ProductDetailScreen", "ProductDetailScreen: navigated")
+                },
+            )
         },
     ) { innerPadding ->
         Column(
