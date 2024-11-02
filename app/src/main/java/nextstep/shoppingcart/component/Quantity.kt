@@ -6,6 +6,10 @@ value class Quantity(val value: Int) {
         require(value in MIN..MAX) { "Quantity must be between 1 and 100" }
     }
 
+    fun isMin(): Boolean = value == MIN
+
+    fun isMax(): Boolean = value == MAX
+
     operator fun plus(other: Quantity): Quantity = Quantity(value + other.value)
 
     operator fun minus(other: Quantity): Quantity = Quantity(value - other.value)
@@ -16,6 +20,6 @@ value class Quantity(val value: Int) {
 
     companion object {
         private const val MIN = 1
-        private const val MAX = 10
+        private const val MAX = 9
     }
 }

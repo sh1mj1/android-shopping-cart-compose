@@ -49,7 +49,6 @@ fun QuantitySelector(
 }
 
 
-
 @Preview(showBackground = true)
 @Composable
 private fun QuantitySelectorFilledPreview() {
@@ -57,9 +56,13 @@ private fun QuantitySelectorFilledPreview() {
         var quantity by remember { mutableStateOf(Quantity(1)) }
 
         val quantityChange = remember {
-            CartItemQuantityChange { newQuantity ->
-                quantity = newQuantity
-            }
+            CartItemQuantityChange(
+                onQuantityUpdated = { newQuantity ->
+                    quantity = newQuantity
+                },
+                onMaxQuantityExceed = { quantity = Quantity(7) },
+                onMinQuantityExceed = { quantity = Quantity(7) },
+            )
         }
 
         QuantitySelector(

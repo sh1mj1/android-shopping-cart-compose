@@ -35,7 +35,9 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 fun CartItem(
     modifier: Modifier = Modifier,
     cartProduct: CartProduct,
-    onQuantityChange: (Quantity) -> Unit, // 수량 변경 콜백 추가
+    onQuantityChange: (Quantity) -> Unit,
+    onMaxQuantityExceed: () -> Unit,
+    onMinQuantityExceed: () -> Unit,
 ) {
     ConstraintLayout(
         modifier = modifier
@@ -95,9 +97,11 @@ fun CartItem(
 
         QuantitySelector(
             quantity = cartProduct.quantity,
-            quantityChange = CartItemQuantityChange { newQuantity ->
-                onQuantityChange(newQuantity)
-            },
+            quantityChange = CartItemQuantityChange(
+                onQuantityUpdated = { newQuantity -> onQuantityChange(newQuantity) },
+                onMaxQuantityExceed = onMaxQuantityExceed,
+                onMinQuantityExceed = onMinQuantityExceed,
+            ),
             modifier = Modifier.constrainAs(quantitySelector) {
                 top.linkTo(price.bottom)
                 end.linkTo(parent.end)
@@ -120,11 +124,23 @@ private fun CartItemPreview() {
             cartProduct = cartProduct.copy(quantity = newQuantity)
         }
 
+        val onMaxQuantityExceed = {
+            cartProduct = cartProduct.copy(
+                product = cartProduct.product.copy(title = "Max Quantity Exceed"),
+            )
+        }
+
+        val onMinQuantityExceed = {
+            cartProduct = cartProduct.copy(
+                product = cartProduct.product.copy(title = "Min Quantity Exceed"),
+            )
+        }
+
         CartItem(
             cartProduct = cartProduct,
-            onQuantityChange = { newQuantity ->
-                onQuantityChange(newQuantity)
-            },
+            onQuantityChange = { onQuantityChange(it) },
+            onMaxQuantityExceed = onMaxQuantityExceed,
+            onMinQuantityExceed = onMinQuantityExceed,
         )
     }
 }

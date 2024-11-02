@@ -10,6 +10,8 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
+import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
@@ -17,15 +19,24 @@ class QuantitySelectorKtTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    @Test
-    fun clickPlus() {
-        // given
-        var quantity by mutableStateOf(Quantity(1)) // mutableStateOf로 상태 관리
-        val quantityChange = {
-            CartItemQuantityChange { newQuantity ->
+    private var quantity by mutableStateOf(Quantity(1))
+    private var maxQuantityExceed by mutableStateOf(false)
+    private var minQuantityExceed by mutableStateOf(false)
+
+    val quantityChange = {
+        CartItemQuantityChange(
+            onQuantityUpdated = { newQuantity ->
                 quantity = newQuantity
-            }
-        }
+            },
+            onMaxQuantityExceed = { maxQuantityExceed = true },
+            onMinQuantityExceed = { minQuantityExceed = true }
+        )
+    }
+
+    @Before
+    fun setUp() {
+        maxQuantityExceed = false
+        minQuantityExceed = false
 
         composeTestRule.setContent {
             QuantitySelector(
@@ -33,7 +44,12 @@ class QuantitySelectorKtTest {
                 quantityChange = quantityChange(),
             )
         }
-        composeTestRule.onNode(hasText("1")).assertExists()
+    }
+
+    @Test
+    fun `수량이_한_개_일때_증가`() {
+        // given
+        quantity = Quantity(1)
 
         // when
         val button =
@@ -46,29 +62,14 @@ class QuantitySelectorKtTest {
             .performClick()
 
 
-
         // then
         composeTestRule.onNode(hasText("2")).assertExists()
     }
 
     @Test
-    fun clickMinus() {
+    fun `수량이_세_개_일때_감소`() {
         // given
-        var quantity by mutableStateOf(Quantity(3)) // mutableStateOf로 상태 관리
-
-        val quantityChange = {
-            CartItemQuantityChange { newQuantity ->
-                quantity = newQuantity
-            }
-        }
-
-        composeTestRule.setContent {
-            QuantitySelector(
-                quantity = quantity,
-                quantityChange = quantityChange(),
-            )
-        }
-        composeTestRule.onNode(hasText("3")).assertExists()
+        quantity = Quantity(3)
 
         // when
         val button =
@@ -83,4 +84,65 @@ class QuantitySelectorKtTest {
         // then
         composeTestRule.onNode(hasText("2")).assertExists()
     }
+
+    @Test
+    fun `수량이_1_일때_감소시키면_최소_범위_초과_에러`() {
+        // given
+        quantity = Quantity(1)
+
+        // when
+        val button =
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.Role,
+                Role.Button,
+            )
+        composeTestRule
+            .onNode(button.and(hasContentDescription("decrease quantity")))
+            .performClick() // 예외가 발생할 것으로 예상되는 동작
+
+        // then
+        assertTrue(minQuantityExceed)
+    }
+
+    @Test
+    fun `수량이_9_일때_증가시키면_최대_범위_초과_에러`() {
+        // given
+        quantity = Quantity(9)
+
+        // when
+        val button =
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.Role,
+                Role.Button,
+            )
+        composeTestRule
+            .onNode(button.and(hasContentDescription("increase quantity")))
+            .performClick()
+
+        // then
+        assertTrue(maxQuantityExceed)
+    }
+
+    // TODO: 이런 식으로 해도 검증이 안됨..
+//    @Test
+//    fun `수량이_1_일때_감소시키면_최소_초과_에러`() {
+//        // given
+//        quantity = Quantity(1)
+//
+//        // when
+//        val button =
+//            SemanticsMatcher.expectValue(
+//                SemanticsProperties.Role,
+//                Role.Button,
+//            )
+//
+//        // then: 예외가 발생해야 함
+//        assertThrows(IllegalStateException::class.java) {
+//            composeTestRule
+//                .onNode(button.and(hasContentDescription("decrease quantity")))
+//                .performClick() // 예외가 발생할 것으로 예상되는 동작
+//        }
+//    }
 }
+
+
