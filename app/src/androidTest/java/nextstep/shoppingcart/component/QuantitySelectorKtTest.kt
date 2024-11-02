@@ -1,5 +1,8 @@
 package nextstep.shoppingcart.component
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -17,35 +20,17 @@ class QuantitySelectorKtTest {
     @Test
     fun clickPlus() {
         // given
-        composeTestRule.setContent {
-            QuantitySelector(
-                initialQuantity = Quantity(5),
-                quantityChange = QuantityChange.CartItemQuantityChange(),
-            )
+        var quantity by mutableStateOf(Quantity(1)) // mutableStateOf로 상태 관리
+        val quantityChange = {
+            CartItemQuantityChange { newQuantity ->
+                quantity = newQuantity
+            }
         }
-        composeTestRule.onNode(hasText("5")).assertExists()
 
-        // when
-        val button =
-            SemanticsMatcher.expectValue(
-                SemanticsProperties.Role,
-                Role.Button,
-            )
-        composeTestRule
-            .onNode(button.and(hasContentDescription("decrease quantity")))
-            .performClick()
-
-        // then
-        composeTestRule.onNode(hasText("4")).assertExists()
-    }
-
-    @Test
-    fun clickMinus() {
-// given
         composeTestRule.setContent {
             QuantitySelector(
-                initialQuantity = Quantity(1),
-                quantityChange = QuantityChange.CartItemQuantityChange(),
+                quantity = quantity,
+                quantityChange = quantityChange(),
             )
         }
         composeTestRule.onNode(hasText("1")).assertExists()
@@ -58,6 +43,41 @@ class QuantitySelectorKtTest {
             )
         composeTestRule
             .onNode(button.and(hasContentDescription("increase quantity")))
+            .performClick()
+
+
+
+        // then
+        composeTestRule.onNode(hasText("2")).assertExists()
+    }
+
+    @Test
+    fun clickMinus() {
+        // given
+        var quantity by mutableStateOf(Quantity(3)) // mutableStateOf로 상태 관리
+
+        val quantityChange = {
+            CartItemQuantityChange { newQuantity ->
+                quantity = newQuantity
+            }
+        }
+
+        composeTestRule.setContent {
+            QuantitySelector(
+                quantity = quantity,
+                quantityChange = quantityChange(),
+            )
+        }
+        composeTestRule.onNode(hasText("3")).assertExists()
+
+        // when
+        val button =
+            SemanticsMatcher.expectValue(
+                SemanticsProperties.Role,
+                Role.Button,
+            )
+        composeTestRule
+            .onNode(button.and(hasContentDescription("decrease quantity")))
             .performClick()
 
         // then

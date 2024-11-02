@@ -24,20 +24,16 @@ import nextstep.signup.R
 @Composable
 fun QuantitySelector(
     modifier: Modifier = Modifier,
-    initialQuantity: Quantity = Quantity(1),
+    quantity: Quantity = Quantity(1),
     incrementIconImageVector: ImageVector = Icons.Filled.Add,
     @DrawableRes decrementIconPainterResource: Int = R.drawable.ic_minus,
     quantityChange: QuantityChange,
 ) {
-    var quantity by remember {
-        mutableStateOf(initialQuantity)
-    }
-
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = { quantity = quantityChange.onQuantityMinus(quantity) }) {
+        IconButton(onClick = { quantityChange.onQuantityMinus(quantity) }) {
             Icon(painter = painterResource(id = decrementIconPainterResource), contentDescription = "decrease quantity")
         }
 
@@ -46,53 +42,32 @@ fun QuantitySelector(
             text = quantity.value.toString(),
         )
 
-        IconButton(onClick = { quantity = quantityChange.onQuantityPlus(quantity) }) {
+        IconButton(onClick = { quantityChange.onQuantityPlus(quantity) }) {
             Icon(imageVector = incrementIconImageVector, contentDescription = "increase quantity")
         }
     }
 }
 
-interface QuantityChange {
-    fun onQuantityMinus(quantity: Quantity): Quantity
 
-    fun onQuantityPlus(quantity: Quantity): Quantity
-
-    class CartItemQuantityChange : QuantityChange {
-        override fun onQuantityMinus(quantity: Quantity): Quantity = quantity - 1
-
-        override fun onQuantityPlus(quantity: Quantity): Quantity = quantity + 1
-    }
-}
 
 @Preview(showBackground = true)
 @Composable
 private fun QuantitySelectorFilledPreview() {
     ShoppingCartTheme {
+        var quantity by remember { mutableStateOf(Quantity(1)) }
+
+        val quantityChange = remember {
+            CartItemQuantityChange { newQuantity ->
+                quantity = newQuantity
+            }
+        }
+
         QuantitySelector(
-            initialQuantity = Quantity(20),
+            quantity = quantity,
             incrementIconImageVector = Icons.Filled.Add,
             decrementIconPainterResource = R.drawable.ic_minus,
-            quantityChange = QuantityChange.CartItemQuantityChange(),
+            quantityChange = quantityChange,
         )
     }
 }
 
-@JvmInline
-value class Quantity(val value: Int) {
-    init {
-        require(value in MIN..MAX) { "Quantity must be between 1 and 100" }
-    }
-
-    operator fun plus(other: Quantity): Quantity = Quantity(value + other.value)
-
-    operator fun minus(other: Quantity): Quantity = Quantity(value - other.value)
-
-    operator fun plus(other: Int): Quantity = Quantity(value + other)
-
-    operator fun minus(other: Int): Quantity = Quantity(value - other)
-
-    companion object {
-        private const val MIN = 1
-        private const val MAX = 100
-    }
-}
