@@ -1,5 +1,7 @@
 package nextstep.shoppingcart.model
 
+import nextstep.shoppingcart.component.Quantity
+
 class CartRepository {
     fun cartItems(): List<CartProduct> = cartItems
 
@@ -19,5 +21,5 @@ class CartRepository {
 
 data class CartProduct(
     val product: Product,
-    val quantity: Int,
+    val quantity: Quantity,
 )

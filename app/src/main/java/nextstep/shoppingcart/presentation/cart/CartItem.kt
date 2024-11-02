@@ -10,13 +10,18 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
-import nextstep.shoppingcart.component.QuantityChange
+import nextstep.shoppingcart.component.CartItemQuantityChange
+import nextstep.shoppingcart.component.Quantity
 import nextstep.shoppingcart.component.QuantitySelector
 import nextstep.shoppingcart.model.CartProduct
 import nextstep.shoppingcart.model.ProductItemImage
@@ -29,20 +34,16 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 @Composable
 fun CartItem(
     modifier: Modifier = Modifier,
-    cartItem: CartProduct,
+    cartProduct: CartProduct,
+    onQuantityChange: (Quantity) -> Unit, // 수량 변경 콜백 추가
 ) {
     ConstraintLayout(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(18.dp)
-                .border(
-                    border =
-                        BorderStroke(
-                            width = 1.dp,
-                            color = Color.LightGray,
-                        ),
-                ),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(18.dp)
+            .border(
+                border = BorderStroke(width = 1.dp, color = Color.LightGray),
+            ),
     ) {
         val (
             productName,
@@ -53,73 +54,77 @@ fun CartItem(
         ) = createRefs()
 
         ProductItemTitle(
-            itemTitle = cartItem.product.title,
+            itemTitle = cartProduct.product.title,
             fontSize = 20.sp,
-            modifier =
-                Modifier.constrainAs(productName) {
-                    top.linkTo(parent.top, margin = 18.dp)
-                    start.linkTo(parent.start, margin = 18.dp)
-                    bottom.linkTo(productImage.top)
-                },
+            modifier = Modifier.constrainAs(productName) {
+                top.linkTo(parent.top, margin = 18.dp)
+                start.linkTo(parent.start, margin = 18.dp)
+                bottom.linkTo(productImage.top)
+            },
         )
 
         ProductItemImage(
-            url = cartItem.product.imageUrl,
-            modifier =
-                Modifier.constrainAs(productImage) {
-                    top.linkTo(productName.bottom, margin = 6.dp)
-                    start.linkTo(productName.start)
-                    bottom.linkTo(quantitySelector.bottom)
-                },
+            url = cartProduct.product.imageUrl,
+            modifier = Modifier.constrainAs(productImage) {
+                top.linkTo(productName.bottom, margin = 6.dp)
+                start.linkTo(productName.start)
+                bottom.linkTo(quantitySelector.bottom)
+            },
         )
 
         IconButton(
             onClick = { Log.d("CartItem", "CartItem: close") },
-            modifier =
-                Modifier.constrainAs(closeButton) {
-                    top.linkTo(productName.top)
-                    end.linkTo(parent.end)
-                    bottom.linkTo(price.top)
-                },
+            modifier = Modifier.constrainAs(closeButton) {
+                top.linkTo(productName.top)
+                end.linkTo(parent.end)
+                bottom.linkTo(price.top)
+            },
         ) {
             Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
         }
 
-        // TODO: 이 가격이 quantity 까지 곱한 가격인가?
         ProductItemPrice(
-            price = cartItem.product.price,
+            price = cartProduct.product.price * cartProduct.quantity.value, // 수량 곱하기
             priceFormat = KoreaPriceFormatter(),
-            modifier =
-                Modifier.constrainAs(price) {
-                    top.linkTo(closeButton.bottom, margin = 24.dp)
-                    bottom.linkTo(quantitySelector.top)
-                    end.linkTo(parent.end)
-                },
+            modifier = Modifier.constrainAs(price) {
+                top.linkTo(closeButton.bottom, margin = 24.dp)
+                bottom.linkTo(quantitySelector.top)
+                end.linkTo(parent.end)
+            },
         )
 
         QuantitySelector(
-            quantityChange = QuantityChange.CartItemQuantityChange(),
-            modifier =
-                Modifier
-                    .constrainAs(quantitySelector) {
-                        top.linkTo(price.bottom)
-                        end.linkTo(parent.end)
-                        bottom.linkTo(parent.bottom, margin = 18.dp)
-                    },
+            quantity = cartProduct.quantity,
+            quantityChange = CartItemQuantityChange { newQuantity ->
+                onQuantityChange(newQuantity)
+            },
+            modifier = Modifier.constrainAs(quantitySelector) {
+                top.linkTo(price.bottom)
+                end.linkTo(parent.end)
+                bottom.linkTo(parent.bottom, margin = 18.dp)
+            },
         )
     }
 }
+
 
 @Preview(showBackground = true)
 @Composable
 private fun CartItemPreview() {
     ShoppingCartTheme {
+        var cartProduct by remember {
+            mutableStateOf(CartProduct(fakeProductItem(10), Quantity(1)))
+        }
+
+        val onQuantityChange = { newQuantity: Quantity ->
+            cartProduct = cartProduct.copy(quantity = newQuantity)
+        }
+
         CartItem(
-            cartItem =
-                CartProduct(
-                    product = fakeProductItem(index = 1),
-                    quantity = 1,
-                ),
+            cartProduct = cartProduct,
+            onQuantityChange = { newQuantity ->
+                onQuantityChange(newQuantity)
+            },
         )
     }
 }
