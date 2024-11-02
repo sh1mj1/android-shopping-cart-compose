@@ -1,12 +1,12 @@
 package nextstep.shoppingcart
 
 class CartRepository {
-    fun cartItems(): List<CartItem> = cartItems
+    fun cartItems(): List<CartProduct> = cartItems
 
     companion object {
         private var instance: CartRepository? = null
 
-        private val cartItems = mutableListOf<CartItem>()
+        private val cartItems = mutableListOf<CartProduct>()
 
         fun instance(): CartRepository {
             if (instance == null) {
@@ -17,7 +17,7 @@ class CartRepository {
     }
 }
 
-data class CartItem(
+data class CartProduct(
     val product: Product,
     val quantity: Int,
 )

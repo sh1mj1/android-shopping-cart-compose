@@ -1,7 +1,6 @@
 package nextstep.shoppingcart
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +25,7 @@ class ProductListActivity : ComponentActivity() {
                     ProductListScreen(
                         products = productRepository.products(),
                         shoppingCartNavigation = {
-                            Log.d("ProductListScreen", "ProductListScreen: shopping cart icon button clicked")
+                            CartActivity.start(from = this)
                         },
                         onProductClicked = { product ->
                             ProductDetailActivity.start(from = this, productId = product.id)

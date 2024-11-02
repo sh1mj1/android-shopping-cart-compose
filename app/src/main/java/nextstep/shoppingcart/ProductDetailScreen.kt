@@ -36,16 +36,17 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductDetailScreen(product: Product) {
+fun ProductDetailScreen(
+    product: Product,
+    onBackClicked: () -> Unit,
+) {
     val scrollState = rememberScrollState()
 
     Scaffold(
         topBar = {
             BackNavigationTopBar(
                 label = "상품 상세",
-                onBackClick = {
-                    Log.d("ProductDetailScreen", "ProductDetailScreen: navigated")
-                },
+                onBackClick = onBackClicked,
             )
         },
     ) { innerPadding ->
@@ -148,6 +149,9 @@ private fun ProductDetailTopBar() {
 @Composable
 private fun ProductDetailScreenPreview() {
     ShoppingCartTheme {
-        ProductDetailScreen(fakeProductItem(0))
+        ProductDetailScreen(
+            product = fakeProductItem(0),
+            onBackClicked = {},
+        )
     }
 }

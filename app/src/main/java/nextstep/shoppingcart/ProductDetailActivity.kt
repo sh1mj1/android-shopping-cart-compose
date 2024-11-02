@@ -21,7 +21,10 @@ class ProductDetailActivity : ComponentActivity() {
         enableEdgeToEdge()
         Log.d(TAG, "onCreate: productId=$productId")
         setContent {
-            ProductDetailScreen(product = productRepository.product(id = productId))
+            ProductDetailScreen(
+                product = productRepository.product(id = productId),
+                onBackClicked = ::finish,
+            )
         }
     }
 
