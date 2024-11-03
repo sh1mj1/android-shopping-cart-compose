@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.model
 
 class CartRepository {
     fun cartItems(): List<CartProduct> = cartItems

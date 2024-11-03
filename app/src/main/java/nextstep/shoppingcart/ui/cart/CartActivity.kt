@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.ui.cart
 
 import android.content.Intent
 import android.os.Bundle

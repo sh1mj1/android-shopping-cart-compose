@@ -1,4 +1,4 @@
-package nextstep.shoppingcart
+package nextstep.shoppingcart.ui.product.detail
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import nextstep.shoppingcart.model.ProductRepository
 
 class ProductDetailActivity : ComponentActivity() {
     private val productRepository: ProductRepository by lazy {
@@ -45,7 +46,7 @@ class ProductDetailActivity : ComponentActivity() {
             Intent(activity, ProductDetailActivity::class.java).apply {
                 putExtra(PRODUCT_ID, productId)
             }
+
+        private const val TAG = "ProductDetailActivity"
     }
 }
-
-private const val TAG = "ProductDetailActivity"
