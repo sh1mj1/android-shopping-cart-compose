@@ -4,7 +4,6 @@ interface QuantityChange {
     fun onQuantityMinus(quantity: Quantity)
 
     fun onQuantityPlus(quantity: Quantity)
-
 }
 
 class CartItemQuantityChange(

@@ -3,7 +3,7 @@ package nextstep.shoppingcart.component
 @JvmInline
 value class Quantity(val value: Int) {
     init {
-        require(value in MIN..MAX) { "Quantity must be between 1 and 100" }
+        require(value in MIN..MAX) { "Quantity must be between $MIN and $MAX" }
     }
 
     fun isMin(): Boolean = value == MIN

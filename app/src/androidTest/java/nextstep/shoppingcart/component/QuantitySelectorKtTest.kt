@@ -47,7 +47,7 @@ class QuantitySelectorKtTest {
     }
 
     @Test
-    fun `수량이_한_개_일때_증가`() {
+    fun 수량이_한_개_일때_증가() {
         // given
         quantity = Quantity(1)
 
@@ -67,7 +67,7 @@ class QuantitySelectorKtTest {
     }
 
     @Test
-    fun `수량이_세_개_일때_감소`() {
+    fun 수량이_세_개_일때_감소() {
         // given
         quantity = Quantity(3)
 
@@ -86,7 +86,7 @@ class QuantitySelectorKtTest {
     }
 
     @Test
-    fun `수량이_1_일때_감소시키면_최소_범위_초과_에러`() {
+    fun 수량이_1_일때_감소시키면_최소_범위_초과_에러() {
         // given
         quantity = Quantity(1)
 
@@ -105,7 +105,7 @@ class QuantitySelectorKtTest {
     }
 
     @Test
-    fun `수량이_9_일때_증가시키면_최대_범위_초과_에러`() {
+    fun 수량이_9_일때_증가시키면_최대_범위_초과_에러() {
         // given
         quantity = Quantity(9)
 

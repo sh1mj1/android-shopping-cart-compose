@@ -1,6 +1,7 @@
 package nextstep.shoppingcart.component
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -54,23 +55,28 @@ fun QuantitySelector(
 private fun QuantitySelectorFilledPreview() {
     ShoppingCartTheme {
         var quantity by remember { mutableStateOf(Quantity(1)) }
+        var message by remember { mutableStateOf("INIT") }
 
         val quantityChange = remember {
             CartItemQuantityChange(
                 onQuantityUpdated = { newQuantity ->
                     quantity = newQuantity
                 },
-                onMaxQuantityExceed = { quantity = Quantity(7) },
-                onMinQuantityExceed = { quantity = Quantity(7) },
+                onMaxQuantityExceed = { message = "Max Quantity Exceed" },
+                onMinQuantityExceed = { message = "Min Quantity Exceed" },
             )
         }
+        Column {
+            QuantitySelector(
+                quantity = quantity,
+                incrementIconImageVector = Icons.Filled.Add,
+                decrementIconPainterResource = R.drawable.ic_minus,
+                quantityChange = quantityChange,
+            )
+            Text(text = message)
+        }
 
-        QuantitySelector(
-            quantity = quantity,
-            incrementIconImageVector = Icons.Filled.Add,
-            decrementIconPainterResource = R.drawable.ic_minus,
-            quantityChange = quantityChange,
-        )
+
     }
 }
 
