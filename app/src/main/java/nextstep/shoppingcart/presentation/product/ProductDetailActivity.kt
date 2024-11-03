@@ -6,11 +6,17 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import nextstep.shoppingcart.component.Quantity
+import nextstep.shoppingcart.model.CartProduct
+import nextstep.shoppingcart.model.CartRepository
 import nextstep.shoppingcart.model.ProductRepository
 
 class ProductDetailActivity : ComponentActivity() {
     private val productRepository: ProductRepository by lazy {
         ProductRepository.instance()
+    }
+    private val cartRepository: CartRepository by lazy {
+        CartRepository.instance()
     }
 
     private val productId: Int by lazy {
@@ -20,11 +26,16 @@ class ProductDetailActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        Log.d(TAG, "onCreate: productId=$productId")
         setContent {
             ProductDetailScreen(
                 product = productRepository.product(id = productId),
                 onBackClicked = ::finish,
+                onAddCart = {
+                    cartRepository.add(
+                        CartProduct(it, Quantity(1))
+                    )
+                    Log.d(TAG, "Add to cart: $it")
+                }
             )
         }
     }

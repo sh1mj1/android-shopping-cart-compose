@@ -37,7 +37,7 @@ fun CartScreen(
             modifier = Modifier.padding(innerPadding)
         ) {
             items(
-                key = { cartItem -> cartItem.product.id },
+                key = { cartProduct -> cartProduct.product.id },
                 items = cartProducts,
             ) { cartProduct ->
                 CartItem(

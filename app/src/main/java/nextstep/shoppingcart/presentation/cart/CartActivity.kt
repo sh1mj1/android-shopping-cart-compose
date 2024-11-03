@@ -13,35 +13,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import nextstep.shoppingcart.component.Quantity
 import nextstep.shoppingcart.model.CartProduct
+import nextstep.shoppingcart.model.CartRepository
 import nextstep.shoppingcart.model.fakeProductItem
 
 class CartActivity : ComponentActivity() {
+    private val cartRepository by lazy {
+        CartRepository.instance()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             var cartProducts by remember {
-                mutableStateOf(
-                    listOf(
-                        CartProduct(fakeProductItem(1), Quantity(1)),
-                        CartProduct(fakeProductItem(3), Quantity(1)),
-                        CartProduct(fakeProductItem(5), Quantity(1)),
-                    )
-                )
+                mutableStateOf(cartRepository.items)
             }
 
             val onQuantityChange = { changedCartProduct: CartProduct ->
-                cartProducts = cartProducts.map {
-                    if (it.product.id == changedCartProduct.product.id) {
-                        changedCartProduct
-                    } else {
-                        it
-                    }
-                }
+                cartRepository.change(changedCartProduct)
+                cartProducts = cartRepository.items
             }
 
             val onRemove = { cartProduct: CartProduct ->
-                cartProducts = cartProducts.filter { cartProduct.product.id != it.product.id }
+                cartRepository.remove(cartProduct)
+                cartProducts = cartRepository.items
             }
             val onMaxQuantityExceed = { cartProduct: CartProduct ->
                 Toast.makeText(this, "상품의 최대 개수는 9개 까지입니다.", Toast.LENGTH_SHORT).show()

@@ -24,6 +24,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -45,6 +49,7 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 fun ProductDetailScreen(
     product: Product,
     onBackClicked: () -> Unit,
+    onAddCart: (Product) -> Unit,
 ) {
     val scrollState = rememberScrollState()
 
@@ -58,25 +63,25 @@ fun ProductDetailScreen(
     ) { innerPadding ->
         Column(
             modifier =
-                Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding)
-                    .verticalScroll(
-                        state = scrollState,
-                    ),
+            Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(
+                    state = scrollState,
+                ),
         ) {
             ProductItemImage(
                 url = product.imageUrl,
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f),
+                Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(1f),
             )
             ProductItemTitle(
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
                 itemTitle = product.title,
                 fontSize = 24.sp,
             )
@@ -87,22 +92,23 @@ fun ProductDetailScreen(
                 label = "금액",
                 priceFormat = KoreaPriceFormatter(),
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
             )
 
             Spacer(modifier = Modifier.weight(1f))
 
             TextButton(
                 onClick = {
+                    onAddCart(product)
                     Log.d("TextButton", "ProductDetailScreen: put in the cart")
                 },
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .background(color = Blue50)
-                        .padding(4.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .background(color = Blue50)
+                    .padding(4.dp),
             ) {
                 Text(
                     text = "장바구니 담기",
@@ -132,32 +138,16 @@ private fun ProductDetailPrice(
     }
 }
 
-@Composable
-@OptIn(ExperimentalMaterial3Api::class)
-private fun ProductDetailTopBar() {
-    TopAppBar(
-        title = { Text(text = "상품 상세", fontSize = 20.sp) },
-        colors = topAppBarColors(),
-        navigationIcon = {
-            IconButton(onClick = {
-                Log.d("ProductDetailScreen", "ProductDetailScreen: navigated")
-            }) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back Button",
-                )
-            }
-        },
-    )
-}
-
 @Preview
 @Composable
 private fun ProductDetailScreenPreview() {
     ShoppingCartTheme {
-        ProductDetailScreen(
-            product = fakeProductItem(0),
-            onBackClicked = {},
-        )
+        Column {
+            ProductDetailScreen(
+                product = fakeProductItem(0),
+                onBackClicked = {},
+                onAddCart = {},
+            )
+        }
     }
 }
