@@ -1,5 +1,6 @@
 [versions]
 agp = "8.5.1"
+constraintlayoutCompose = "1.1.0"
 kotlin = "1.9.24"
 coreKtx = "1.13.1"
 # test
@@ -17,9 +18,11 @@ composeBom = "2024.06.00"
 
 coilCompose = "3.0.0-rc01"
 ktlint = "12.1.0"
+constraintlayout = "2.2.0"
 
 [libraries]
 android-test-runner = { module = "de.mannodermaus.junit5:android-test-runner", version.ref = "androidTestRunner" }
+androidx-constraintlayout-compose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayoutCompose" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 
 # test
@@ -43,6 +46,7 @@ androidx-material3 = { group = "androidx.compose.material3", name = "material3" 
 
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coilCompose" }
 coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coilCompose" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
