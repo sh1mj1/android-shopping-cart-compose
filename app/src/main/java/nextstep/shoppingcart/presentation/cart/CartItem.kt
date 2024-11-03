@@ -38,6 +38,7 @@ fun CartItem(
     onQuantityChange: (Quantity) -> Unit,
     onMaxQuantityExceed: () -> Unit,
     onMinQuantityExceed: () -> Unit,
+    onRemove: () -> Unit = {},
 ) {
     ConstraintLayout(
         modifier = modifier
@@ -75,7 +76,10 @@ fun CartItem(
         )
 
         IconButton(
-            onClick = { Log.d("CartItem", "CartItem: close") },
+            onClick = {
+                Log.d("CartItem", "CartItem: close")
+                onRemove()
+            },
             modifier = Modifier.constrainAs(closeButton) {
                 top.linkTo(productName.top)
                 end.linkTo(parent.end)
@@ -98,7 +102,9 @@ fun CartItem(
         QuantitySelector(
             quantity = cartProduct.quantity,
             quantityChange = CartItemQuantityChange(
-                onQuantityUpdated = { newQuantity -> onQuantityChange(newQuantity) },
+                onQuantityUpdated = { newQuantity ->
+                    onQuantityChange(newQuantity)
+                },
                 onMaxQuantityExceed = onMaxQuantityExceed,
                 onMinQuantityExceed = onMinQuantityExceed,
             ),
@@ -122,7 +128,17 @@ private fun CartItemPreview() {
 
         val onQuantityChange = { newQuantity: Quantity ->
             cartProduct = cartProduct.copy(quantity = newQuantity)
+            cartProduct = cartProduct.copy(
+                product = cartProduct.product.copy(title = "Quantity Changed"),
+            )
         }
+
+        val onRemove = {
+            cartProduct = cartProduct.copy(
+                product = cartProduct.product.copy(title = "Removed"),
+            )
+        }
+
 
         val onMaxQuantityExceed = {
             cartProduct = cartProduct.copy(
@@ -141,6 +157,7 @@ private fun CartItemPreview() {
             onQuantityChange = { onQuantityChange(it) },
             onMaxQuantityExceed = onMaxQuantityExceed,
             onMinQuantityExceed = onMinQuantityExceed,
+            onRemove = { onRemove() },
         )
     }
 }
