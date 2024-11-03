@@ -37,6 +37,10 @@ class QuantitySelectorKtTest {
                 override fun onMinExceed() {
                     minQuantityExceed = true
                 }
+
+                override fun onRemove() {
+                    TODO("Not yet implemented")
+                }
             }
         )
     }

@@ -72,6 +72,10 @@ private fun QuantitySelectorFilledPreview() {
                             override fun onMinExceed() {
                                 message = "Min Quantity Exceed"
                             }
+
+                            override fun onRemove() {
+                                TODO("Not yet implemented")
+                            }
                         },
                 )
             }

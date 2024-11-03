@@ -6,6 +6,8 @@ interface OnQuantityChangeHandler {
     fun onMaxExceed()
 
     fun onMinExceed()
+
+    fun onRemove()
 }
 
 class CartItemQuantityChangeHandler : OnQuantityChangeHandler {
@@ -18,6 +20,10 @@ class CartItemQuantityChangeHandler : OnQuantityChangeHandler {
     }
 
     override fun onMinExceed() {
+        TODO("Not yet implemented")
+    }
+
+    override fun onRemove() {
         TODO("Not yet implemented")
     }
 }
