@@ -3,7 +3,11 @@ package nextstep.shoppingcart.model
 import nextstep.shoppingcart.component.Quantity
 
 object CartRepository {
-    private val _items: MutableList<CartItem> = mutableListOf()
+    private val _items: MutableList<CartItem> = mutableListOf(
+        CartItem(fakeProductItem(0), Quantity(1)),
+        CartItem(fakeProductItem(1), Quantity(2)),
+        CartItem(fakeProductItem(2), Quantity(3)),
+    )
     val items: List<CartItem> get() = _items.toList()
 
     val totalPrice: Int get() = _items.sumOf { it.totalPrice }
