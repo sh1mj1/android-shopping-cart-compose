@@ -38,17 +38,15 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CartScreen(
-    onBackClicked: () -> Unit,
     cartItems: List<CartItem>,
-    onIncrease: (CartItem) -> Unit,
-    onDecrease: (CartItem) -> Unit,
-    onMaxQuantityExceed: (CartItem) -> Unit,
-    onMinQuantityExceed: (CartItem) -> Unit,
-    onRemove: (CartItem) -> Unit,
+    cartScreenHandler: CartScreenHandler,
 ) {
     Scaffold(
         topBar = {
-            BackNavigationTopBar(onBackClick = onBackClicked, label = "장바구니")
+            BackNavigationTopBar(
+                onBackClick = cartScreenHandler::onBackClicked,
+                label = "장바구니"
+            )
         },
     ) { innerPadding ->
         LazyColumn(
@@ -94,7 +92,7 @@ fun CartScreen(
                     )
 
                     IconButton(
-                        onClick = { onRemove(cartItem) },
+                        onClick = { cartScreenHandler.onRemove(cartItem) },
                         modifier = Modifier.constrainAs(closeButton) {
                             top.linkTo(productName.top)
                             end.linkTo(parent.end)
@@ -119,18 +117,18 @@ fun CartScreen(
                         quantityHandle = object : QuantityHandle {
                             override fun increase(quantity: Quantity) {
                                 if (quantity.isMax) {
-                                    onMaxQuantityExceed(cartItem)
+                                    cartScreenHandler.onMaxQuantityExceed(cartItem)
                                     return
                                 }
-                                onIncrease(cartItem)
+                                cartScreenHandler.onIncrease(cartItem)
                             }
 
                             override fun decrease(quantity: Quantity) {
                                 if (quantity.isMin) {
-                                    onMinQuantityExceed(cartItem)
+                                    cartScreenHandler.onMinQuantityExceed(cartItem)
                                     return
                                 }
-                                onDecrease(cartItem)
+                                cartScreenHandler.onDecrease(cartItem)
                             }
                         },
                         modifier = Modifier.constrainAs(quantitySelector) {
@@ -159,60 +157,59 @@ private fun CartScreenPreview() {
             )
         }
 
-        val onMaxQuantityExceed: (CartItem) -> Unit = { cartItem ->
-            cartItems = cartItems.map {
-                if (it.product.id == cartItem.product.id) {
-                    it.copy(product = it.product.copy(title = "Max Quantity Exceed"))
-                } else {
-                    it
+        val cartScreenHandler = object : CartScreenHandler {
+            override fun onIncrease(cartItem: CartItem) {
+                cartItems = cartItems.map {
+                    if (it.product.id == cartItem.product.id) {
+                        it.copy(quantity = it.quantity + 1)
+                    } else {
+                        it
+                    }
                 }
             }
-        }
 
-        val onMinQuantityExceed: (CartItem) -> Unit = { cartItem ->
-            cartItems = cartItems.map {
-                if (it.product.id == cartItem.product.id) {
-                    it.copy(product = it.product.copy(title = "Min Quantity Exceed"))
-                } else {
-                    it
+            override fun onDecrease(cartItem: CartItem) {
+                cartItems = cartItems.map {
+                    if (it.product.id == cartItem.product.id) {
+                        it.copy(quantity = it.quantity - 1)
+                    } else {
+                        it
+                    }
                 }
             }
-        }
 
-        val onRemove: (CartItem) -> Unit = { cartItem ->
-            cartItems = cartItems.filter { it.product.id != cartItem.product.id }
-        }
+            override fun onRemove(cartItem: CartItem) {
+                cartItems = cartItems.filter { it.product.id != cartItem.product.id }
+            }
 
-        val onIncrease: (CartItem) -> Unit = { cartItem ->
-            cartItems = cartItems.map {
-                if (it.product.id == cartItem.product.id) {
-                    it.copy(quantity = it.quantity + 1)
-                } else {
-                    it
+            override fun onMaxQuantityExceed(cartItem: CartItem) {
+                cartItems = cartItems.map {
+                    if (it.product.id == cartItem.product.id) {
+                        it.copy(product = it.product.copy(title = "Max Quantity Exceed"))
+                    } else {
+                        it
+                    }
                 }
             }
-        }
 
-        val onDecrease: (CartItem) -> Unit = { cartItem ->
-            cartItems = cartItems.map {
-                if (it.product.id == cartItem.product.id) {
-                    it.copy(quantity = it.quantity - 1)
-                } else {
-                    it
+            override fun onMinQuantityExceed(cartItem: CartItem) {
+                cartItems = cartItems.map {
+                    if (it.product.id == cartItem.product.id) {
+                        it.copy(product = it.product.copy(title = "Min Quantity Exceed"))
+                    } else {
+                        it
+                    }
                 }
             }
+
+            override fun onBackClicked() {}
+
         }
 
         CartScreen(
-            onBackClicked = {},
             cartItems = cartItems,
-            onIncrease =onIncrease,
-            onDecrease = onDecrease,
-            onMaxQuantityExceed = onMaxQuantityExceed,
-            onMinQuantityExceed = onMinQuantityExceed,
-            onRemove = onRemove,
+            cartScreenHandler = cartScreenHandler,
         )
     }
 }
-
 
