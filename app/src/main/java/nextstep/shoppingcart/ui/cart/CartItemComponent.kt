@@ -19,9 +19,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
-import nextstep.shoppingcart.component.CartItemQuantityHandle
-import nextstep.shoppingcart.component.OnQuantityChangeHandler
 import nextstep.shoppingcart.component.Quantity
+import nextstep.shoppingcart.component.QuantityHandle
 import nextstep.shoppingcart.component.QuantitySelector
 import nextstep.shoppingcart.model.CartItem
 import nextstep.shoppingcart.model.fakeProductItem
@@ -35,7 +34,7 @@ import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 fun CartItemComponent(
     modifier: Modifier = Modifier,
     cartItem: CartItem,
-    onQuantityChangeHandler: OnQuantityChangeHandler,
+    cartItemHandler: CartItemHandler,
 ) {
     ConstraintLayout(
         modifier = modifier
@@ -73,7 +72,7 @@ fun CartItemComponent(
         )
 
         IconButton(
-            onClick = onQuantityChangeHandler::onRemove,
+            onClick = { cartItemHandler.onRemove(cartItem) },
             modifier = Modifier.constrainAs(closeButton) {
                 top.linkTo(productName.top)
                 end.linkTo(parent.end)
@@ -95,7 +94,24 @@ fun CartItemComponent(
 
         QuantitySelector(
             quantity = cartItem.quantity,
-            quantityHandle = CartItemQuantityHandle(onQuantityChangeHandler),
+            quantityHandle = object : QuantityHandle {
+                override fun increase(quantity: Quantity) {
+                    if (cartItem.quantity.isMax) {
+                        cartItemHandler.onMaxQuantityExceed(cartItem)
+                        return
+                    }
+                    cartItemHandler.onIncrease(cartItem)
+                }
+
+                override fun decrease(quantity: Quantity) {
+                    if (cartItem.quantity.isMin) {
+                        cartItemHandler.onMinQuantityExceed(cartItem)
+                        return
+                    }
+                    cartItemHandler.onDecrease(cartItem)
+                }
+
+            },
             modifier = Modifier.constrainAs(quantitySelector) {
                 top.linkTo(price.bottom)
                 end.linkTo(parent.end)
@@ -110,38 +126,45 @@ fun CartItemComponent(
 @Composable
 private fun CartItemPreview() {
     ShoppingCartTheme {
-        var cartItem by remember {
+        var cartItemState by remember {
             mutableStateOf(CartItem(fakeProductItem(10), Quantity(1)))
         }
 
         CartItemComponent(
-            cartItem = cartItem,
-            onQuantityChangeHandler = object : OnQuantityChangeHandler {
-                override fun onUpdated(updatedQuantity: Quantity) {
-                    cartItem = cartItem.copy(
-                        quantity = updatedQuantity,
-                        product = cartItem.product.copy(title = "Quantity Changed"),
+            cartItem = cartItemState,
+            cartItemHandler = object : CartItemHandler {
+                override fun onIncrease(cartItem: CartItem) {
+                    cartItemState = cartItemState.copy(quantity = cartItemState.quantity + 1)
+                }
+
+                override fun onDecrease(cartItem: CartItem) {
+                    cartItemState = cartItem.copy(quantity = cartItem.quantity - 1)
+                }
+
+                override fun onRemove(cartItem: CartItem) {
+                    cartItemState = cartItem.copy(
+                        product = cartItem.product.copy(
+                            title = "removed.",
+                        )
                     )
                 }
 
-                override fun onMaxExceed() {
-                    cartItem = cartItem.copy(
-                        product = cartItem.product.copy(title = "Max Quantity Exceed"),
+                override fun onMaxQuantityExceed(cartItem: CartItem) {
+                    cartItemState = cartItem.copy(
+                        product = cartItem.product.copy(
+                            title = "exceed max quantity.",
+                        )
                     )
                 }
 
-                override fun onMinExceed() {
-                    cartItem = cartItem.copy(
-                        product = cartItem.product.copy(title = "Min Quantity Exceed"),
+                override fun onMinQuantityExceed(cartItem: CartItem) {
+                    cartItemState = cartItem.copy(
+                        product = cartItem.product.copy(
+                            title = "exceed min quantity.",
+                        )
                     )
                 }
-
-                override fun onRemove() {
-                    cartItem = cartItem.copy(
-                        product = cartItem.product.copy(title = "Removed"),
-                    )
-                }
-            }
+            },
         )
     }
 }
