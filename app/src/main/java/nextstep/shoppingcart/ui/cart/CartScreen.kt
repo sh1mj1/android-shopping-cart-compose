@@ -1,21 +1,28 @@
 package nextstep.shoppingcart.ui.cart
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import nextstep.shoppingcart.component.BackNavigationTopBar
 import nextstep.shoppingcart.component.Quantity
 import nextstep.shoppingcart.model.CartItem
 import nextstep.shoppingcart.model.fakeProductItem
+import nextstep.shoppingcart.ui.KoreaPriceFormatter
 import nextstep.shoppingcart.ui.theme.ShoppingCartTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -30,6 +37,22 @@ fun CartScreen(
                 onBackClick = cartScreenHandler::onBackClicked,
                 label = "장바구니"
             )
+        },
+        bottomBar = {
+            if (cartItems.isNotEmpty()) {
+                BottomAppBar(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { cartScreenHandler.onOrder(cartItems) }
+                ) {
+                    Text(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                        text = "주문하기(${KoreaPriceFormatter().format(cartItems.sumOf { it.totalPrice })})",
+                    )
+                }
+            }
         },
     ) { innerPadding ->
         LazyColumn(
@@ -108,6 +131,10 @@ private fun CartScreenPreview() {
             }
 
             override fun onBackClicked() {}
+
+            override fun onOrder(cartItems: List<CartItem>) {
+                // TODO: not implemented yet
+            }
 
         }
 

@@ -51,6 +51,9 @@ class CartActivity : ComponentActivity() {
                     }
 
                     override fun onBackClicked(): Unit = finish()
+                    override fun onOrder(cartItems: List<CartItem>) {
+                        TODO("Not yet implemented")
+                    }
                 },
             )
         }
