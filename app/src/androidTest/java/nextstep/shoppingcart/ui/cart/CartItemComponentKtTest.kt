@@ -2,14 +2,12 @@ package nextstep.shoppingcart.ui.cart
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import nextstep.shoppingcart.component.Quantity
+import nextstep.shoppingcart.isButton
 import nextstep.shoppingcart.model.CartItem
 import nextstep.shoppingcart.model.fakeProductItem
 import org.junit.Before
@@ -23,50 +21,48 @@ class CartItemComponentKtTest {
     private val cartItemState: MutableState<CartItem> = mutableStateOf(
         CartItem(fakeProductItem(10), Quantity(1))
     )
-    private val isButton = SemanticsMatcher.expectValue(
-        SemanticsProperties.Role, Role.Button
-    )
 
     @Before
     fun setUp() {
         composeTestRule.setContent {
             CartItemComponent(
                 cartItem = cartItemState.value,
-                cartItemHandler = object : CartItemHandler {
-                    override fun onIncrease(cartItem: CartItem) {
-                        cartItemState.value = cartItemState.value.copy(quantity = cartItem.quantity + 1)
-                    }
-
-                    override fun onDecrease(cartItem: CartItem) {
-                        cartItemState.value = cartItemState.value.copy(quantity = cartItem.quantity - 1)
-                    }
-
-                    override fun onRemove(cartItem: CartItem) {
-                        cartItemState.value = cartItemState.value.copy(
-                            product = cartItem.product.copy(
-                                title = "removed",
-                            )
-                        )
-                    }
-
-                    override fun onMaxQuantityExceed(cartItem: CartItem) {
-                        cartItemState.value = cartItemState.value.copy(
-                            product = cartItem.product.copy(
-                                title = "exceed max quantity.",
-                            )
-                        )
-                    }
-
-                    override fun onMinQuantityExceed(cartItem: CartItem) {
-                        cartItemState.value = cartItemState.value.copy(
-                            product = cartItem.product.copy(
-                                title = "exceed min quantity.",
-                            )
-                        )
-                    }
-                }
+                cartItemHandler = StubCartItemHandler()
             )
+        }
+    }
 
+    inner class StubCartItemHandler : CartItemHandler {
+        override fun onIncrease(cartItem: CartItem) {
+            cartItemState.value = cartItemState.value.copy(quantity = cartItem.quantity + 1)
+        }
+
+        override fun onDecrease(cartItem: CartItem) {
+            cartItemState.value = cartItemState.value.copy(quantity = cartItem.quantity - 1)
+        }
+
+        override fun onRemove(cartItem: CartItem) {
+            cartItemState.value = cartItemState.value.copy(
+                product = cartItem.product.copy(
+                    title = "removed",
+                )
+            )
+        }
+
+        override fun onMaxQuantityExceed(cartItem: CartItem) {
+            cartItemState.value = cartItemState.value.copy(
+                product = cartItem.product.copy(
+                    title = "exceed max quantity.",
+                )
+            )
+        }
+
+        override fun onMinQuantityExceed(cartItem: CartItem) {
+            cartItemState.value = cartItemState.value.copy(
+                product = cartItem.product.copy(
+                    title = "exceed min quantity.",
+                )
+            )
         }
     }
 
@@ -175,3 +171,4 @@ class CartItemComponentKtTest {
     }
 
 }
+
