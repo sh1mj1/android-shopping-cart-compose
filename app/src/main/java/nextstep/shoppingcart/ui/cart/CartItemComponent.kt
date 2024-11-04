@@ -79,7 +79,7 @@ fun CartItemComponent(
                 bottom.linkTo(price.top)
             },
         ) {
-            Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
+            Icon(imageVector = Icons.Filled.Close, contentDescription = "Remove Item")
         }
 
         ProductItemPrice(
@@ -134,15 +134,15 @@ private fun CartItemPreview() {
             cartItem = cartItemState,
             cartItemHandler = object : CartItemHandler {
                 override fun onIncrease(cartItem: CartItem) {
-                    cartItemState = cartItemState.copy(quantity = cartItemState.quantity + 1)
+                    cartItemState = cartItemState.copy(quantity = cartItem.quantity + 1)
                 }
 
                 override fun onDecrease(cartItem: CartItem) {
-                    cartItemState = cartItem.copy(quantity = cartItem.quantity - 1)
+                    cartItemState = cartItemState.copy(quantity = cartItem.quantity - 1)
                 }
 
                 override fun onRemove(cartItem: CartItem) {
-                    cartItemState = cartItem.copy(
+                    cartItemState = cartItemState.copy(
                         product = cartItem.product.copy(
                             title = "removed.",
                         )
@@ -150,7 +150,7 @@ private fun CartItemPreview() {
                 }
 
                 override fun onMaxQuantityExceed(cartItem: CartItem) {
-                    cartItemState = cartItem.copy(
+                    cartItemState = cartItemState.copy(
                         product = cartItem.product.copy(
                             title = "exceed max quantity.",
                         )
@@ -158,7 +158,7 @@ private fun CartItemPreview() {
                 }
 
                 override fun onMinQuantityExceed(cartItem: CartItem) {
-                    cartItemState = cartItem.copy(
+                    cartItemState = cartItemState.copy(
                         product = cartItem.product.copy(
                             title = "exceed min quantity.",
                         )
